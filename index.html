@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mars Snacking – Strategic Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a237e;
+  --navy-mid: #283593;
+  --teal: #00bcd4;
+  --teal-light: #e0f7fa;
+  --teal-mid: #b2ebf2;
+  --ink: #0d1b3e;
+  --ink2: #2c3e70;
+  --ink3: #7986a8;
+  --rule: #d0d9ee;
+  --bg: #f5f7ff;
+  --white: #fff;
+  --accent: #ff6f00;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+@media print {
+  body { background: white; padding: 0; }
+  .page { box-shadow: none; }
+}
+
+body {
+  background: linear-gradient(135deg, #0d1b3e 0%, #1a237e 50%, #00838f 100%);
+  font-family: 'Space Grotesk', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.page {
+  background: var(--bg);
+  width: 100%;
+  max-width: 940px;
+  box-shadow: 0 20px 80px rgba(0,0,0,0.45);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fun candy-stripe top rule */
+.top-rule {
+  height: 7px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--navy) 0px, var(--navy) 28px,
+    var(--teal) 28px, var(--teal) 56px
+  );
+}
+
+/* HEADER */
+.hd {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 28px 44px 24px;
+  border-bottom: 2px solid var(--navy);
+  gap: 28px;
+  background: white;
+  position: relative;
+}
+
+/* Subtle dot-grid background on header */
+.hd::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(26,35,126,0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.eyebrow-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+  flex-shrink: 0;
+}
+
+.hd-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  position: relative;
+}
+
+.hd-title span { color: var(--teal); }
+
+.hd-sub {
+  margin-top: 8px;
+  font-size: 0.77rem;
+  color: var(--ink3);
+  font-weight: 400;
+  line-height: 1.65;
+  max-width: 480px;
+  position: relative;
+}
+
+.hd-stats {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+  align-items: stretch;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 14px 16px;
+  border: 2px solid var(--navy);
+  background: var(--navy);
+  min-width: 74px;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: -10px; right: -10px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(0,188,212,0.2);
+}
+
+.stat-n {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--teal);
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.stat-l {
+  font-size: 0.52rem;
+  font-family: 'Space Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.65);
+}
+
+/* THESIS BAND */
+.thesis {
+  padding: 20px 44px;
+  background: var(--navy);
+  display: flex;
+  flex-direction: row;
+  gap: 22px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Wavy candy swirl decoration */
+.thesis::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  border: 28px solid rgba(0,188,212,0.12);
+  pointer-events: none;
+}
+.thesis::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; right: 80px;
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  border: 18px solid rgba(0,188,212,0.08);
+  pointer-events: none;
+}
+
+.thesis-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+.thesis-content { flex: 1; min-width: 0; position: relative; }
+
+.thesis-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.7;
+}
+
+.thesis-text strong { color: var(--teal); font-weight: 700; }
+
+.thesis-roles {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.thesis-role {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(0,188,212,0.2);
+  border-left: 3px solid var(--teal);
+  padding: 9px 12px;
+  border-radius: 6px;
+}
+
+.thesis-role-tag {
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.49rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 5px;
+}
+
+.thesis-role-text {
+  font-size: 0.69rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* MOATS */
+.adv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr 1px 1fr;
+  border-bottom: 1px solid var(--rule);
+  background: white;
+}
+
+.divider { background: var(--rule); }
+
+.adv-col { padding: 20px 24px; }
+
+.adv-icon {
+  width: 36px; height: 36px;
+  margin-bottom: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--teal-light);
+  border-radius: 8px;
+  border: 1.5px solid var(--teal-mid);
+}
+
+.adv-icon svg { width: 17px; height: 17px; }
+
+.adv-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 5px;
+}
+
+.adv-col h3 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.adv-col p {
+  font-size: 0.71rem;
+  color: var(--ink2);
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+/* FLYWHEEL */
+.flywheel-row {
+  padding: 18px 36px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+.fw-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fw-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.fw-track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.fw-node {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.fw-node-icon {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--teal-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+}
+
+.fw-node-icon svg { width: 17px; height: 17px; }
+
+.fw-node-title {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.fw-node-sub {
+  font-size: 0.54rem;
+  color: var(--ink3);
+  font-family: 'Space Mono', monospace;
+  text-align: center;
+}
+
+.fw-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  padding: 0 5px;
+}
+
+.fw-arrow-line {
+  width: 26px;
+  height: 2px;
+  background: var(--teal);
+  position: relative;
+}
+
+.fw-arrow-line::after {
+  content: '';
+  position: absolute;
+  right: -1px; top: -3px;
+  border-left: 6px solid var(--teal);
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+}
+
+.fw-conn-label {
+  font-size: 0.51rem;
+  color: var(--ink3);
+  font-family: 'Space Mono', monospace;
+  white-space: nowrap;
+}
+
+.fw-center-node {
+  flex: 1.4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border-left: 1px dashed var(--teal-mid);
+  border-right: 1px dashed var(--teal-mid);
+  padding: 0 12px;
+  margin: 0 4px;
+}
+
+.fw-center-icon {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 12px rgba(26,35,126,0.3);
+}
+
+.fw-center-icon svg { width: 20px; height: 20px; }
+
+.fw-center-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.51rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--navy);
+  text-align: center;
+  font-weight: 700;
+}
+
+.fw-center-sub {
+  font-size: 0.58rem;
+  color: var(--ink3);
+  text-align: center;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+/* BOTTOM */
+.bottom {
+  display: grid;
+  grid-template-columns: 1.15fr 1px 1fr 1px 0.9fr;
+  border-bottom: 1px solid var(--rule);
+}
+
+.exp { padding: 20px 22px; background: white; }
+
+.section-hd {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--teal-mid);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.exp-block { margin-bottom: 14px; }
+.exp-block:last-child { margin-bottom: 0; }
+
+.exp-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+}
+
+.exp-title-icon {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exp-title-icon.a { background: var(--teal-light); }
+.exp-title-icon.b { background: rgba(26,35,126,0.08); }
+.exp-title-icon svg { width: 12px; height: 12px; }
+
+.exp-title h3 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.exp-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 3px;
+  align-items: baseline;
+}
+
+.exp-lbl {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.51rem;
+  color: var(--ink3);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  min-width: 70px;
+}
+
+.exp-val {
+  font-size: 0.69rem;
+  color: var(--ink2);
+  line-height: 1.45;
+  font-weight: 400;
+}
+
+/* RISKS */
+.risks { padding: 20px 22px; background: white; }
+
+.risk-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+.risk-item:last-child { margin-bottom: 0; }
+
+.risk-icon {
+  width: 26px; height: 26px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.risk-icon.amber { background: rgba(255,111,0,0.1); }
+.risk-icon.red { background: rgba(26,35,126,0.08); }
+.risk-icon svg { width: 13px; height: 13px; }
+
+.risk-body h4 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.79rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 3px;
+  line-height: 1.2;
+}
+
+.risk-body p {
+  font-size: 0.68rem;
+  color: var(--ink2);
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+/* 90 DAYS */
+.days { padding: 20px 20px; background: white; }
+
+.phase {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+.phase:last-child { margin-bottom: 0; }
+
+.phase-num {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: var(--navy);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.phase-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.49rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 3px;
+}
+
+.phase-body h4 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.79rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.phase-body ul {
+  list-style: none;
+  padding: 0;
+}
+
+.phase-body ul li {
+  font-size: 0.66rem;
+  color: var(--ink2);
+  line-height: 1.5;
+  font-weight: 400;
+  padding-left: 11px;
+  position: relative;
+  margin-bottom: 2px;
+}
+
+.phase-body ul li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+  font-size: 0.55rem;
+  top: 1px;
+}
+
+/* VALUE BAND */
+.value-band {
+  padding: 18px 44px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  border-bottom: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.value-band::before {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  border: 24px solid rgba(0,188,212,0.1);
+  pointer-events: none;
+}
+
+.value-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.51rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.value-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+}
+
+.value-col { padding: 0 20px; }
+.value-col:first-child { padding-left: 0; }
+.value-col:last-child { padding-right: 0; }
+.value-divider { background: rgba(0,188,212,0.2); }
+
+.value-role-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.49rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.value-item {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 7px;
+  align-items: flex-start;
+}
+
+.value-bullet {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--teal);
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.value-item span:last-child {
+  font-size: 0.69rem;
+  color: rgba(255,255,255,0.72);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* FOOTER */
+.ft {
+  padding: 9px 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 3px solid var(--teal);
+  background: white;
+}
+
+.ft-left, .ft-right {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.49rem;
+  color: var(--ink3);
+  letter-spacing: 0.04em;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top-rule"></div>
+
+  <!-- HEADER -->
+  <div class="hd">
+    <div>
+      <div class="eyebrow">
+        <div class="eyebrow-dot"></div>
+        Independent Strategic Analysis · Mars Global Snacking
+      </div>
+      <div class="hd-title">The Hard Part<br><span>Starts Now</span></div>
+      <div class="hd-sub">A consultant's read on the integration problems Mars hasn't solved yet, and where an in-house team earns its keep in 2026.</div>
+    </div>
+    <div class="hd-stats">
+      <div class="stat-card">
+        <div class="stat-n">$36B</div>
+        <div class="stat-l">Kellanova<br>Deal Value</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-n">9</div>
+        <div class="stat-l">Billion-Dollar<br>Brands</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-n">80</div>
+        <div class="stat-l">Global<br>Facilities</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THESIS BAND -->
+  <div class="thesis">
+    <div class="thesis-label">My Read</div>
+    <div class="thesis-content">
+      <div class="thesis-text">
+        Mars closed the Kellanova deal on December 11, 2025. The portfolio story is settled. What isn't settled is <strong>how a company that has always run on one culture, one set of principles, and one governance model now absorbs 20,000 Kellanova associates who never chose to work for Mars.</strong> That's the problem worth solving, and in my read, it's where an in-house consulting team has the most to offer that outside advisors can't.
+      </div>
+      <div class="thesis-roles">
+        <div class="thesis-role">
+          <span class="thesis-role-tag">The Parallel I Keep Coming Back To</span>
+          <div class="thesis-role-text">The large bank integrations I worked on at EY weren't primarily technology problems. They were authority problems: who decides, who gets heard, who's accountable when things slip. The org chart said one thing. Reality said another. Mapping that gap early, before it hardens into culture, is the highest-leverage consulting work in a post-merger year.</div>
+        </div>
+        <div class="thesis-role">
+          <span class="thesis-role-tag">Why In-House Beats External Here</span>
+          <div class="thesis-role-text">External advisors parachute in, run a workstream, and leave. The integration problems that actually derail companies are the ones that compound slowly over 18 months. An in-house consultant who is present for the decisions, the hallway conversations, and the moments when the org quietly stops aligning is far better positioned to catch those early.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THREE ANALYTICAL OBSERVATIONS -->
+  <div class="adv-grid">
+
+    <div class="adv-col">
+      <div class="adv-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00bcd4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div class="adv-tag">Observation 01</div>
+      <h3>The Talent Risk Nobody Is Talking About Yet</h3>
+      <p>Mars announced in March 2026 that it would add roughly 600 roles as part of the Chicago headquarters expansion, including at the former Kellanova River North offices. Whether those are net new hires or include relocated associates, each one represents a Kellanova legacy leader making a stay-or-go decision. The people who know where the Pringles operational knowledge lives, who the key retailer relationships belong to, and how Cheez-It's innovation pipeline actually runs are not interchangeable. Retention isn't an HR program. It's a consulting problem about making those people feel like they joined something rather than got acquired by it, and in my view it's one worth scoping early.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="adv-col">
+      <div class="adv-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00bcd4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM3 9h18M9 3v18"/></svg>
+      </div>
+      <div class="adv-tag">Observation 02</div>
+      <h3>The Combined Portfolio Has Channel Conflicts That Haven't Been Mapped</h3>
+      <p>KIND bars and Cheez-It both plausibly compete for the "better for you" shelf at Whole Foods. Snickers and Pop-Tarts both index toward impulse checkout placement. My read is that the combined portfolio likely has brand pairs competing for the same shelf space, the same retailer promotional budget, and the same consumer occasion, though the exact conflicts would need to be mapped with internal commercial data. What I'm confident about is that those conflicts don't resolve themselves. Without a deliberate occasion architecture, the sales teams will sort it out informally, and those informal decisions harden in ways that are hard to undo.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="adv-col">
+      <div class="adv-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00bcd4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <div class="adv-tag">Observation 03</div>
+      <h3>The Integration Clock Is Running Against the Innovation Window</h3>
+      <p>The most interesting near-term opportunity from this deal is cross-brand innovation: M&amp;M's Pringles formats, Snickers Cheez-It hybrids, Pop-Tarts colabs with Mars confectionery. But innovation pipelines require 12 to 18 months of runway to land at retail. If the first year is consumed entirely by org design and governance cleanup, Mars exits 2026 with a fully integrated org and an empty cross-brand pipeline. Figuring out how to run both tracks in parallel is the hard consulting problem.</p>
+    </div>
+
+  </div>
+
+  <!-- PRIORITIZATION FRAMEWORK -->
+  <div class="flywheel-row">
+    <div class="fw-label">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#00bcd4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+      Where I'd Focus Consulting Effort: A Prioritization View
+    </div>
+    <div style="display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:start;">
+      <div style="display:flex; align-items:center; justify-content:center; height:168px;">
+        <div style="font-family:'Space Mono',monospace; font-size:0.47rem; color:var(--ink3); letter-spacing:0.1em; text-transform:uppercase; writing-mode:vertical-rl; transform:rotate(180deg); white-space:nowrap;">Integration Urgency &rarr;</div>
+      </div>
+      <div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:5px; height:168px;">
+
+          <div style="background:rgba(26,35,126,0.05); border:1px solid var(--rule); border-radius:7px; padding:11px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div style="font-family:'Nunito',sans-serif; font-size:0.71rem; font-weight:800; color:var(--navy); line-height:1.2;">Governance &amp; Decision Rights</div>
+            <div style="font-size:0.59rem; color:var(--ink2); line-height:1.4;">Who decides what across the combined org. Must be resolved first or every downstream workstream slows down waiting for it.</div>
+            <div style="font-family:'Space Mono',monospace; font-size:0.46rem; color:var(--navy); text-transform:uppercase; letter-spacing:0.08em; opacity:0.7;">Do now · High urgency / High impact</div>
+          </div>
+
+          <div style="background:rgba(0,188,212,0.07); border:2px solid var(--teal); border-radius:7px; padding:11px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden;">
+            <div style="position:absolute; top:6px; right:8px; font-size:0.6rem; opacity:0.8;">&#11088;</div>
+            <div style="font-family:'Nunito',sans-serif; font-size:0.71rem; font-weight:800; color:var(--navy); line-height:1.2;">Portfolio Occasion Architecture</div>
+            <div style="font-size:0.59rem; color:var(--ink2); line-height:1.4;">Assign occasion ownership across brands before channel conflicts are settled informally by sales teams in ways that are hard to reverse.</div>
+            <div style="font-family:'Space Mono',monospace; font-size:0.46rem; color:var(--teal); text-transform:uppercase; letter-spacing:0.08em;">Priority · High urgency / Highest impact</div>
+          </div>
+
+          <div style="background:rgba(255,111,0,0.05); border:1px solid rgba(255,111,0,0.22); border-radius:7px; padding:11px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div style="font-family:'Nunito',sans-serif; font-size:0.71rem; font-weight:800; color:var(--navy); line-height:1.2;">Kellanova Talent Retention</div>
+            <div style="font-size:0.59rem; color:var(--ink2); line-height:1.4;">Identify the critical 50 Kellanova leaders and understand what keeps them. Institutional knowledge walks out quietly and doesn't show up in a dashboard until it's gone.</div>
+            <div style="font-family:'Space Mono',monospace; font-size:0.46rem; color:#ff6f00; text-transform:uppercase; letter-spacing:0.08em;">Watch · Lower urgency / High impact</div>
+          </div>
+
+          <div style="background:rgba(26,35,126,0.02); border:1px dashed rgba(26,35,126,0.2); border-radius:7px; padding:11px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div style="font-family:'Nunito',sans-serif; font-size:0.71rem; font-weight:800; color:var(--ink3); line-height:1.2;">Cross-Brand Innovation Pipeline</div>
+            <div style="font-size:0.59rem; color:var(--ink3); line-height:1.4;">Real opportunity but needs governance clarity first. Start scoping now so the pipeline is not empty when integration settles in 2027.</div>
+            <div style="font-family:'Space Mono',monospace; font-size:0.46rem; color:var(--ink3); text-transform:uppercase; letter-spacing:0.08em;">Sequence after · Lower urgency / High impact</div>
+          </div>
+
+        </div>
+        <div style="text-align:center; margin-top:5px; font-family:'Space Mono',monospace; font-size:0.46rem; color:var(--ink3); letter-spacing:0.1em; text-transform:uppercase;">Business Impact &rarr;</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM GRID -->
+  <div class="bottom">
+
+    <!-- Workstreams -->
+    <div class="exp">
+      <div class="section-hd">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00bcd4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Workstreams I'd Want to Own
+      </div>
+
+      <div class="exp-block">
+        <div class="exp-title">
+          <div class="exp-title-icon a">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#00bcd4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+          </div>
+          <h3>Integration Governance Design</h3>
+        </div>
+        <div class="exp-row"><span class="exp-lbl">The Problem</span><span class="exp-val">Kellanova ran on quarterly reporting cadences and KPIs built for investor communication. Mars runs on The Five Principles and long-horizon decision making. Nobody has written down what the combined org actually uses, and ambiguous authority resolves itself informally, usually in favor of whoever has the most institutional confidence.</span></div>
+        <div class="exp-row"><span class="exp-lbl">My Angle</span><span class="exp-val">Built a Central Migration Office for a major US bank mid-integration. The pattern holds: map authority, surface ambiguity early, and design for the culture you're absorbing into rather than the one being left behind.</span></div>
+        <div class="exp-row"><span class="exp-lbl">Metric</span><span class="exp-val">Time to first decision on contested cross-brand initiative, tracked at 30, 60, and 90 days</span></div>
+      </div>
+
+      <div class="exp-block">
+        <div class="exp-title">
+          <div class="exp-title-icon b">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ff6f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM3 9h18M9 3v18"/></svg>
+          </div>
+          <h3>Portfolio Occasion Architecture</h3>
+        </div>
+        <div class="exp-row"><span class="exp-lbl">The Problem</span><span class="exp-val">The combined brand portfolio has pairs competing for the same shelf space, the same retailer budget, and the same consumer occasion. Without a framework that assigns occasion ownership by brand, the sales teams will sort it out in the field, and those informal decisions will harden.</span></div>
+        <div class="exp-row"><span class="exp-lbl">My Angle</span><span class="exp-val">Built product prioritization frameworks for FS clients where multiple offerings competed for the same client wallet. The design question is the same: assign ownership by occasion, not by brand history, then build the incentive structures that reinforce the decision.</span></div>
+        <div class="exp-row"><span class="exp-lbl">Metric</span><span class="exp-val">Reduction in brand-on-brand shelf conflicts across top 10 retail accounts within 12 months</span></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Risks -->
+    <div class="risks">
+      <div class="section-hd">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00bcd4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Risks I'd Name Early
+      </div>
+
+      <div class="risk-item">
+        <div class="risk-icon amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff6f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        </div>
+        <div class="risk-body">
+          <h4>Quiet Attrition in the Kellanova Tier</h4>
+          <p>Brand leads, key account managers, and senior R&amp;D people are making stay-or-go decisions right now. That attrition doesn't show up in a dashboard until it's already happened. One of the first things I'd want to do is work with leadership to identify the Kellanova roles where institutional knowledge is most concentrated, and understand what the retention picture actually looks like before the first performance review cycle.</p>
+        </div>
+      </div>
+
+      <div class="risk-item">
+        <div class="risk-icon red">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00bcd4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <div class="risk-body">
+          <h4>GLP-1 May Shift the Occasion More Than the Category</h4>
+          <p>This is a hypothesis worth testing, not a confirmed trend. The question I'd want to frame and investigate: are GLP-1 users eating less, or eating differently? If it's the latter, KIND and RXBAR may be better positioned than Snickers and Pop-Tarts for that emerging behavior. The risk is that innovation investment stays skewed toward the legacy indulgent core for too long while the occasion shifts.</p>
+        </div>
+      </div>
+
+      <div class="risk-item">
+        <div class="risk-icon amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff6f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="risk-body">
+          <h4>Retailer Leverage That Needs Calibrating Before It Gets Used</h4>
+          <p>The EU flagged antitrust concerns about combined negotiating power during deal review. Mars now has enough combined shelf presence that aggressive pricing or placement behavior could damage retailer relationships built over decades. The right time to set the calibration is before the first joint negotiation cycle, not after.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 90 Days -->
+    <div class="days">
+      <div class="section-hd">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00bcd4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        First 90 Days
+      </div>
+
+      <div class="phase">
+        <div class="phase-num">1</div>
+        <div class="phase-body">
+          <div class="phase-tag">Days 0–30 · Listen</div>
+          <h4>Find the real problems</h4>
+          <ul>
+            <li>Interview integration leads on both sides: where decisions are stalling, who's frustrated, what's being quietly avoided</li>
+            <li>Map which Kellanova brand and commercial leads are still engaged versus already checked out</li>
+            <li>Identify the first cross-brand decision that needs to be made and trace why it hasn't been</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-num">2</div>
+        <div class="phase-body">
+          <div class="phase-tag">Days 30–60 · Structure</div>
+          <h4>Turn observations into a workplan</h4>
+          <ul>
+            <li>Draft a decision rights map for the combined org: two pages, no jargon, clear enough to hand to a brand lead on day one</li>
+            <li>Propose an occasion ownership framework for the top brand conflict pairs found in month one</li>
+            <li>Size the cross-brand innovation opportunity so leadership can decide how much parallel capacity to allocate</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-num">3</div>
+        <div class="phase-body">
+          <div class="phase-tag">Days 60–90 · Deliver</div>
+          <h4>Ship something real</h4>
+          <ul>
+            <li>Complete one workstream end to end and present it: hypothesis, analysis, recommendation, owner, timeline</li>
+            <li>Build the relationships with Kellanova-side leads who will tell me what's actually happening, not what's in the status report</li>
+            <li>Write the integration risk log so the next quarter starts from documented observations, not memory</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- HOW I'D ADD VALUE -->
+  <div class="value-band">
+    <div class="value-label">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#00bcd4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      How I'd Add Value
+    </div>
+    <div class="value-grid">
+      <div class="value-col">
+        <div class="value-role-tag">
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+          Integration Execution
+        </div>
+        <div class="value-item">
+          <span class="value-bullet"></span>
+          <span>Financial services platform integrations and post-merger workstreams run on the same underlying problems: structured problem decomposition, governance design, operating model clarity. I've built Central Migration Offices and enterprise control towers in high-stakes environments. The CPG context is new. The execution discipline isn't.</span>
+        </div>
+        <div class="value-item">
+          <span class="value-bullet"></span>
+          <span>I know what a good executive roadmap looks like and how to build one that survives contact with a skeptical COO. That framing, defensible analysis, and recommendations specific enough to act on, is likely what an in-house consulting team needs to produce right now.</span>
+        </div>
+      </div>
+      <div class="value-divider"></div>
+      <div class="value-col">
+        <div class="value-role-tag">
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Analytical Rigor
+        </div>
+        <div class="value-item">
+          <span class="value-bullet"></span>
+          <span>Eight years structuring complex analytical problems for financial services clients: attribution disputes, multi-stakeholder governance design, scenario modeling for uncertain outcomes. That translates directly to the cross-functional analysis Mars needs on integration sequencing, portfolio prioritization, and occasion architecture.</span>
+        </div>
+        <div class="value-item">
+          <span class="value-bullet"></span>
+          <span>Not knowing CPG inside out means I'll ask the questions that internal teams stopped asking two years ago. That outside perspective, disciplined and fast, is one of the few real advantages an in-house consultant brings over a brand team that has been looking at the same data for years.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="ft">
+    <div class="ft-left">Meghan Desai · Independent Analysis · 2026 · Not affiliated with Mars, Incorporated</div>
+    <div class="ft-right">Facts: Mars press release &amp; SEC Form 8-K Dec 11 2025, Gov. Pritzker/Mars announcement March 25 2026 · Channel conflict, GLP-1 framing, and retention focus are the author's analysis, not sourced claims</div>
+  </div>
+
+</div>
+</body>
+</html>
